@@ -56,12 +56,84 @@ begin
 TbClock <= not TbClock after 2.5ns; -- create a 200MHz clock for kicks, this clock is arbitrary and is just for the PSCLK
 psclk <= TbClock; -- this will be the board clock 125MHz
 
-stimuli : process
+stimuli : process 
+  -- variable count : natural range 0 to 10000000 := 1;
+  -- variable half_period : natural range 0 to 10000000 := 1; --ns
+  -- variable full_period : natural range 0 to 10000000 := 2; --ns
 begin
     PSEN <= '0';
     wait for 10 us;
     -- TODO : in here, write some code to create PSEN signals which will rotate the the ADC_CLK a full 360 degrees from 
     -- its starting location.  Then stop rotating.
+    -- if rising_edge(psclk) then
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+    -- end if;
+    -- wait for count ns;
+    -- count := count + 1;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    wait for 10 us;
+      PSEN <= '1';
+      wait for 100 ns;
+      PSEN <= '0';
+      wait for 100 ns;
+
+    -- if rising_edge(psclk) then
+    --   count := count + 1;
+    --   if(count = half_period) then
+    --     PSEN <= '1';
+    --   elsif(count = full_period) then
+    --     PSEN <= '0';
+    --     count := 0;
+    --     half_period := half_period + 1;
+    --     full_period := half_period * 2;
+    --   end if;
+    -- end if;
+
     wait; 
  end process;
 
