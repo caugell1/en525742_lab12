@@ -51,6 +51,8 @@ signal psclk, psen, reset, PSDONE : std_logic;
 constant TbPeriod : time := 8 ns;
 signal TbClock : std_logic := '0';
 signal Unshifted_clk , ADCCLK : std_logic;
+signal count : natural range 0 to 10000000 := 0;
+
 
 begin
 TbClock <= not TbClock after 2.5ns; -- create a 200MHz clock for kicks, this clock is arbitrary and is just for the PSCLK
@@ -66,61 +68,21 @@ begin
     -- TODO : in here, write some code to create PSEN signals which will rotate the the ADC_CLK a full 360 degrees from 
     -- its starting location.  Then stop rotating.
     -- if rising_edge(psclk) then
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
+      -- PSEN <= '1';
+      -- wait for 100 ns;
+      -- PSEN <= '0';
+      -- wait for 100 ns;
     -- end if;
     -- wait for count ns;
     -- count := count + 1;
 
-    wait for 10 us;
+    for iteration in 1 to 448 loop
+      count <= iteration;
       PSEN <= '1';
-      wait for 100 ns;
+      wait for 10 ns;
       PSEN <= '0';
       wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
-
-    wait for 10 us;
-      PSEN <= '1';
-      wait for 100 ns;
-      PSEN <= '0';
-      wait for 100 ns;
+      end loop;
 
     -- if rising_edge(psclk) then
     --   count := count + 1;
